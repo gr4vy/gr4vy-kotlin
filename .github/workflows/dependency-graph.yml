@@ -9,6 +9,9 @@ permissions: {}
 jobs:
   # GitHub can't read the Gradle build on its own, so without this the dependency
   # graph lists no Maven libraries and Dependabot raises no alerts for them.
+  # Only releaseRuntimeClasspath is submitted: what merchants get in the published
+  # AAR. The Android Gradle Plugin's own build tools would otherwise fill the
+  # alerts with libraries that never ship.
   submit:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-26.04
@@ -32,3 +35,5 @@ jobs:
 
       - name: Submit the Gradle dependency graph
         uses: gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+        with:
+          dependency-graph-include-configurations: '^releaseRuntimeClasspath$'
