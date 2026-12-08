@@ -805,7 +805,7 @@ val gr4vy = Gr4vy(
 )
 ```
 
-The SDK logs to logcat under the tag `Gr4vySDK`. Each request's method and URL, and the 3DS steps, are logged whether or not debug mode is on. Debug mode adds each response's status and, for an error, a short summary of Gr4vy's error response (code, message, and which field it's about). The SDK doesn't log request or response bodies or headers. One exception: if an error response isn't JSON, its body becomes the error's message, which is logged when a 3DS call fails.
+The SDK logs to logcat under the tag `Gr4vySDK`. Each request's method and URL, and the 3DS steps, are logged whether or not debug mode is on. Debug mode adds each response's status and, for an error, a short summary of Gr4vy's error response (code, message, and which field it's about). The SDK doesn't log request or response bodies or headers. If an error response isn't JSON, such as a proxy's HTML page, its body becomes the returned error's message, but it isn't logged.
 
 Example output:
 ```

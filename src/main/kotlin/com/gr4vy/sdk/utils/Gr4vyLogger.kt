@@ -1,6 +1,7 @@
 package com.gr4vy.sdk.utils
 
 import android.util.Log
+import com.gr4vy.sdk.Gr4vyError
 
 object Gr4vyLogger {
     
@@ -105,4 +106,11 @@ object Gr4vyLogger {
             Log.d(TAG, "[RAW] $message")
         }
     }
-} 
+}
+
+/**
+ * What's safe to log about this exception. An [Gr4vyError.HttpError]'s message can be the raw
+ * response body (a proxy's HTML page, say), so only its status is logged. The error keeps the body.
+ */
+internal val Throwable.logMessage: String?
+    get() = if (this is Gr4vyError.HttpError) "API request failed with status $statusCode" else message 

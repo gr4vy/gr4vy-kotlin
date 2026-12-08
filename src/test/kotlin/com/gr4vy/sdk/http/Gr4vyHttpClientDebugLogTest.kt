@@ -1,5 +1,6 @@
 package com.gr4vy.sdk.http
 
+import com.gr4vy.sdk.Gr4vyError
 import com.gr4vy.sdk.Gr4vyServer
 import com.gr4vy.sdk.models.Gr4vyPaymentMethod
 import com.gr4vy.sdk.models.Gr4vySetup
@@ -10,6 +11,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -87,5 +89,23 @@ class Gr4vyHttpClientDebugLogTest {
         assertTrue(log, log.contains("bad_request: Request failed validation (query preferredScheme: Input should be a known scheme)"))
         assertFalse(log, log.contains("echoed-input"))
         assertFalse(log, log.contains("\"details\""))
+    }
+
+    @Test
+    fun `an error body that isn't JSON stays on the error and isn't logged`() = runTest {
+        val url = "https://api.sandbox.acme.gr4vy.app/checkout/sessions/abc/three-d-secure-version"
+        val page = "<html><body>502 Bad Gateway proxy-page-marker</body></html>"
+
+        val error = runCatching {
+            client(502, page).perform<Gr4vyCheckoutSessionRequest>(url, "GET", null, "merchant-1", null)
+        }.exceptionOrNull()
+
+        val log = logged()
+        assertTrue(log, log.contains("Response: 502"))
+        assertFalse("Log contains the error body:\n$log", log.contains("proxy-page-marker"))
+        val httpError = error as Gr4vyError.HttpError
+        assertEquals(502, httpError.statusCode)
+        assertEquals(page, httpError.errorMessage)
+        assertEquals(page, httpError.responseData?.toString(Charsets.UTF_8))
     }
 }

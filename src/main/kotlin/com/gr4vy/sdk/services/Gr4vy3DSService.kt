@@ -12,6 +12,7 @@ import com.gr4vy.sdk.responses.Gr4vyThreeDSecureResponse
 import com.gr4vy.sdk.responses.Gr4vyVersioningResponse
 import com.gr4vy.sdk.utils.Gr4vyErrorHandler
 import com.gr4vy.sdk.utils.Gr4vyLogger
+import com.gr4vy.sdk.utils.logMessage
 import com.netcetera.threeds.sdk.api.*
 import com.netcetera.threeds.sdk.api.configparameters.builder.ConfigurationBuilder
 import com.netcetera.threeds.sdk.api.transaction.Transaction
@@ -175,7 +176,7 @@ internal class Gr4vy3DSService(
         val versioningResponse = try {
             checkoutSessionService.callVersioning(checkoutSessionId, preferredScheme)
         } catch (e: Exception) {
-            Gr4vyLogger.error("Versioning failed: ${e.message}")
+            Gr4vyLogger.error("Versioning failed: ${e.logMessage}")
             // Return tokenized without authentication if versioning fails
             return unattemptedAuthenticationResult()
         }
@@ -330,7 +331,7 @@ internal class Gr4vy3DSService(
             }
             
         } catch (e: Exception) {
-            Gr4vyLogger.error("3DS authentication failed: ${e.message}")
+            Gr4vyLogger.error("3DS authentication failed: ${e.logMessage}")
             throw when (e) {
                 is Gr4vyError -> e
                 else -> Gr4vyError.ThreeDSError("Authentication failed: ${e.message}")
