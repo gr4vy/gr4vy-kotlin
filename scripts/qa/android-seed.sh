@@ -3,8 +3,7 @@
 #
 # Creates a fresh sandbox checkout session, clears logcat and launches the app with `qa_*`
 # extras that the client app writes into its settings. The token goes over stdin into the
-# app's private files/qa_token, which the hook reads and deletes: adbd logs every shell
-# command line to logcat, so the token must never be on one. Then open Tokenize and tap PUT,
+# app's private files/qa_token, never onto a command line. Then open Tokenize and tap PUT,
 # or use scripts/qa/adrive.py. Read the SDK log with: adb logcat -d -s Gr4vySDK
 #
 # Usage: [HOST=component|appcompat] scripts/qa/android-seed.sh <currency> <card_number> <cvv> [preferred_scheme] [authenticate]
