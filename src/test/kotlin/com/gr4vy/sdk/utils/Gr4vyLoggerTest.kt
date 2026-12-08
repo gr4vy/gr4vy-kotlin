@@ -7,6 +7,7 @@
 
 package com.gr4vy.sdk.utils
 
+import com.gr4vy.sdk.Gr4vyError
 import org.junit.Test
 import org.junit.Assert.*
 import org.junit.runner.RunWith
@@ -222,5 +223,14 @@ class Gr4vyLoggerTest {
         assertTrue("Uppercase BEARER should be redacted", logMessage.contains("BEARER ***"))
     }
 
+    @Test
+    fun `logMessage leaves out an HttpError's message`() {
+        val httpError = Gr4vyError.HttpError(statusCode = 502, errorMessage = "<html>Bad Gateway</html>")
+        assertEquals("API request failed with status 502", httpError.logMessage)
 
+        val other = IllegalStateException("3DS SDK not initialized")
+        assertEquals("3DS SDK not initialized", other.logMessage)
+        val decodingError = Gr4vyError.DecodingError("Invalid JSON format")
+        assertEquals(decodingError.message, decodingError.logMessage)
+    }
 } 
