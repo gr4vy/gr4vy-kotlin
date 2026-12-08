@@ -38,6 +38,16 @@ class Gr4vyErrorTest {
         assertSame("Should be the same instance", error1, error2)
     }
 
+    // MARK: - TokenizeInProgress Tests
+
+    @Test
+    fun `test TokenizeInProgress error message`() {
+        val error: Gr4vyError = Gr4vyError.TokenizeInProgress
+
+        assertEquals("A 3DS tokenize is already in progress for this checkout session", error.message)
+        assertNull("Should not have a cause", error.cause)
+    }
+
     // MARK: - BadURL Tests
 
     @Test

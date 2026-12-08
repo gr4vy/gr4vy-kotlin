@@ -718,6 +718,7 @@ By default, an API error will throw a `Gr4vyError` exception. The SDK provides e
 | `DecodingError`          | JSON decoding failed     |
 | `ThreeDSError`           | 3D Secure authentication error |
 | `UiContextError`         | Activity context required for 3DS UI |
+| `TokenizeInProgress`     | A 3DS `tokenize` is already running for this checkout session |
 
 ### Example
 
@@ -754,6 +755,9 @@ lifecycleScope.launch {
             }
             is Gr4vyError.UiContextError -> {
                 println("UI context error (Activity required): ${error.message}")
+            }
+            is Gr4vyError.TokenizeInProgress -> {
+                println("3DS tokenize already in progress for this checkout session")
             }
         }
     }
