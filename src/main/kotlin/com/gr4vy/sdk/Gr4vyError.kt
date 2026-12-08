@@ -85,6 +85,7 @@ internal data class Gr4vyApiErrorResponse(
  * @see DecodingError
  * @see ThreeDSError
  * @see UiContextError
+ * @see TokenizeInProgress
  */
 sealed class Gr4vyError(
     override val message: String,
@@ -435,6 +436,17 @@ sealed class Gr4vyError(
     data class UiContextError(val errorMessage: String) : Gr4vyError(
         "UI context error: $errorMessage"
     )
+
+    /**
+     * A 3DS tokenize is already running for this checkout session.
+     *
+     * This error occurs when the 3DS [Gr4vy.tokenize] is called again for a checkout session
+     * before the first call has finished, for example after a double tap.
+     * The second call sends no requests. The call already running carries on and returns its result as normal.
+     *
+     * @see Gr4vy.tokenize
+     */
+    object TokenizeInProgress : Gr4vyError("A 3DS tokenize is already in progress for this checkout session")
 }
 
 private fun buildHttpErrorMessage(

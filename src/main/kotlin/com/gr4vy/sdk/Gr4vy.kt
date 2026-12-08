@@ -511,6 +511,7 @@ class Gr4vy @Throws(Gr4vyError::class) constructor(
      * @throws Gr4vyError if tokenization or authentication fails
      * @throws Gr4vyError.UiContextError if Activity is null or invalid
      * @throws Gr4vyError.ThreeDSError if 3DS authentication cannot be started or completed
+     * @throws Gr4vyError.TokenizeInProgress if a 3DS tokenize is already running for this checkout session
      *
      * @see Gr4vyTokenizeResult
      * @see Gr4vyThreeDSUiCustomizationMap

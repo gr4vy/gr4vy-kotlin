@@ -28,6 +28,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import org.json.JSONObject
 import java.lang.ref.WeakReference
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -96,6 +97,10 @@ internal class Gr4vy3DSService(
         uiCustomization: Gr4vyThreeDSUiCustomizationMap? = null,
         preferredScheme: String? = null
     ): Gr4vyTokenizeResult {
+        if (!inFlightSessions.add(checkoutSessionId)) {
+            Gr4vyLogger.error("3DS tokenize already in progress for this checkout session")
+            throw Gr4vyError.TokenizeInProgress
+        }
         activityWeakRef = WeakReference(activity)
         
         return try {
@@ -110,6 +115,7 @@ internal class Gr4vy3DSService(
             )
         } finally {
             activityWeakRef = null
+            inFlightSessions.remove(checkoutSessionId)
         }
     }
     
@@ -623,6 +629,11 @@ internal class Gr4vy3DSService(
             Gr4vyLogger.error("Failed to parse ephemeral public key: ${e.message}")
             throw Gr4vyError.DecodingError("Failed to parse SDK ephemeral public key")
         }
+    }
+
+    private companion object {
+        // Checkout sessions with a 3DS tokenize running, across all Gr4vy instances
+        val inFlightSessions: MutableSet<String> = ConcurrentHashMap.newKeySet()
     }
 }
 
