@@ -5,6 +5,7 @@ gradle.properties
 gradle/
 gradlew
 gradlew.bat
+buildSrc/
 libs/
 src/main/jniLibs/
 consumer-rules.pro
