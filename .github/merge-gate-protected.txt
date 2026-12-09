@@ -15,6 +15,8 @@ buildSrc/
 local.properties
 # Merged into every merchant's app: permissions, components and network security config
 src/main/AndroidManifest.xml
+# The release build merges these over src/main: a manifest, assets, jniLibs or resources here ship in the AAR
+src/release/
 # Decides the version that ships
 update_version.sh
 # Run on developers' machines with live sandbox tokens
