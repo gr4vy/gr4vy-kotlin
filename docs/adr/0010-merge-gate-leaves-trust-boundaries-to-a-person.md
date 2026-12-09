@@ -7,7 +7,7 @@ date: 2026-11-18
 
 Gr4vy's merge gate approves a pull request on its own when its author is listed in `.github/merge-gate-authors.txt`, CI is green, and Copilot has reviewed the latest push with every comment answered. It never approves a change under `.github/`, and `.github/merge-gate-protected.txt` adds paths a person must always review. This repo protects the files that decide:
 
-- what merchants' apps pull in and how it's built: the Gradle build and wrapper, the version catalog, the bundled 3DS SDK in `libs/` and `src/main/jniLibs/`, the ProGuard rules, and the Renovate config;
+- what merchants' apps pull in and how it's built: the Gradle build and wrapper (with `buildSrc/` and `local.properties`), the version catalog, the bundled 3DS SDK in `libs/` and `src/main/jniLibs/`, the ProGuard rules, the library manifest, the release-only source set `src/release/`, and the Renovate config;
 - where requests and the bearer token go: `Gr4vyUtility.kt` builds the API host and `Gr4vySetup.kt` chooses sandbox or production;
 - what reaches merchants' logs: `Gr4vyHttpClient.kt` logs requests and `Gr4vyLogger.kt` redacts them;
 - which 3DS directory-server certificates sandbox trusts, and the 3DS SDK's bundled assets: everything in `src/main/assets/`, and `Gr4vyTestCertificateConfiguration.kt`;
