@@ -26,6 +26,6 @@ class VersionTest {
 
     @Test
     fun `test version is correct`() {
-        assertEquals("2.0.0", Version.current)
+        assertEquals("2.0.1", Version.current)
     }
 } 

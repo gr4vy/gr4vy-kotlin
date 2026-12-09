@@ -69,7 +69,7 @@ Add the following to your `build.gradle.kts` (Module: app):
 
 ```kotlin
 dependencies {
-    implementation("com.gr4vy:gr4vy-kotlin:2.0.0")
+    implementation("com.gr4vy:gr4vy-kotlin:2.0.1")
 }
 ```
 
@@ -77,7 +77,7 @@ Or in Groovy syntax (`build.gradle`):
 
 ```groovy
 dependencies {
-    implementation 'com.gr4vy:gr4vy-kotlin:2.0.0'
+    implementation 'com.gr4vy:gr4vy-kotlin:2.0.1'
 }
 ```
 
@@ -89,7 +89,7 @@ Add the following to your `pom.xml`:
 <dependency>
     <groupId>com.gr4vy</groupId>
     <artifactId>gr4vy-kotlin</artifactId>
-    <version>2.0.0</version>
+    <version>2.0.1</version>
 </dependency>
 ```
 
@@ -723,6 +723,18 @@ By default, an API error will throw a `Gr4vyError` exception. The SDK provides e
 ### Upgrading to 2.0.0
 
 2.0.0 adds `Gr4vyError.TokenizeInProgress`. If your app has an exhaustive `when` over `Gr4vyError` without an `else`, add a branch for it, or the app won't compile. The error means a 3DS `tokenize` is already running for this checkout session; the call already running still returns its result, so you can ignore this one.
+
+### Cancellation
+
+Since 2.0.1, a call whose coroutine scope is cancelled ends with a `CancellationException`, not a `Gr4vyError`. The example below catches only `Gr4vyError`, so the cancellation reaches the coroutine as it should. If your code also has a `catch (e: Exception)` around an SDK call, rethrow `CancellationException` before it, or a cancellation shows up as a failure:
+
+```kotlin
+} catch (e: CancellationException) {
+    throw e
+} catch (e: Exception) {
+    // Handle other failures
+}
+```
 
 ### Example
 
