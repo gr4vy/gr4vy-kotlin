@@ -21,6 +21,7 @@ import com.netcetera.threeds.sdk.api.transaction.challenge.ChallengeStatusReceiv
 import com.netcetera.threeds.sdk.api.transaction.challenge.events.CompletionEvent
 import com.netcetera.threeds.sdk.api.transaction.challenge.events.ProtocolErrorEvent
 import com.netcetera.threeds.sdk.api.transaction.challenge.events.RuntimeErrorEvent
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -181,6 +182,8 @@ internal class Gr4vy3DSService(
         Gr4vyLogger.debug("Step 2: Fetching 3DS versioning")
         val versioningResponse = try {
             checkoutSessionService.callVersioning(checkoutSessionId, preferredScheme)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Gr4vyLogger.error("Versioning failed: ${e.logMessage}")
             // Return tokenized without authentication if versioning fails
@@ -336,6 +339,8 @@ internal class Gr4vy3DSService(
                 }
             }
             
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Gr4vyLogger.error("3DS authentication failed: ${e.logMessage}")
             throw when (e) {

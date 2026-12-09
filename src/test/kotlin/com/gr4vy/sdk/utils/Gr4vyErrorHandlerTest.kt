@@ -1,6 +1,7 @@
 package com.gr4vy.sdk.utils
 
 import com.gr4vy.sdk.Gr4vyError
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.SerializationException
 import org.junit.Test
@@ -28,6 +29,20 @@ class Gr4vyErrorHandlerTest {
         } catch (e: Gr4vyError.InvalidGr4vyId) {
             assertSame("Should be the same error instance", originalError, e)
         }
+    }
+
+    @Test
+    fun `test handleAsync rethrows CancellationException unchanged`() = runTest {
+        val cancellation = CancellationException("caller cancelled")
+        var caught: Throwable? = null
+
+        try {
+            Gr4vyErrorHandler.handleAsync("test_context") { throw cancellation }
+        } catch (e: Throwable) {
+            caught = e
+        }
+
+        assertSame("Should be the same cancellation, not a Gr4vyError", cancellation, caught)
     }
 
     @Test
