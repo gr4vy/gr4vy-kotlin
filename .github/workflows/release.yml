@@ -154,7 +154,9 @@ jobs:
     if: needs.prepare.outputs.release == 'true'
     runs-on: ubuntu-26.04
     timeout-minutes: 30
-    environment: release
+    environment:
+      name: release
+      deployment: false
     permissions:
       contents: read
       id-token: write
