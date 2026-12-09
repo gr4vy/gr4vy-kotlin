@@ -156,7 +156,6 @@ jobs:
     timeout-minutes: 30
     environment:
       name: release
-      # no GitHub deployment: the environment is only for the approval and the OIDC claim Octo STS checks
       deployment: false
     permissions:
       contents: read
