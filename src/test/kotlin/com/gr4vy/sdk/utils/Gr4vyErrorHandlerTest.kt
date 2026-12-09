@@ -223,6 +223,21 @@ class Gr4vyErrorHandlerTest {
     }
 
     @Test
+    fun `test handleCallback delivers a CancellationException unchanged`() = runTest {
+        val cancellation = CancellationException("cancelled inside the SDK")
+        var callbackResult: Result<String>? = null
+
+        Gr4vyErrorHandler.handleCallback("test_context", { throw cancellation }) { result ->
+            callbackResult = result
+        }
+
+        org.robolectric.shadows.ShadowLooper.runUiThreadTasksIncludingDelayedTasks()
+
+        assertNotNull("Callback should have been called", callbackResult)
+        assertSame("Should be the same cancellation, not a Gr4vyError", cancellation, callbackResult!!.exceptionOrNull())
+    }
+
+    @Test
     fun `test handleCallback with Gr4vyError`() = runTest {
         val originalError = Gr4vyError.DecodingError("Parse error in callback")
         var callbackResult: Result<String>? = null
