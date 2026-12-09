@@ -13,7 +13,7 @@ import org.junit.Test
 class SimpleTest {
     @Test
     fun `test version`() {
-        assertEquals("1.4.0", Version.current)
+        assertEquals("2.0.0", Version.current)
     }
 
     @Test
