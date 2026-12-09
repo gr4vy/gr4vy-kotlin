@@ -1,6 +1,6 @@
 # Dependencies and build: what merchants' apps pull in, and what updates it
-build.gradle.kts
-settings.gradle.kts
+build.gradle
+settings.gradle
 gradle.properties
 gradle/
 gradlew
@@ -10,6 +10,11 @@ src/main/jniLibs/
 consumer-rules.pro
 proguard-rules.pro
 renovate.json
+# Gradle and the Android plugin run these if a PR adds them, the release job's build included
+buildSrc/
+local.properties
+# Merged into every merchant's app: permissions, components and network security config
+src/main/AndroidManifest.xml
 # Decides the version that ships
 update_version.sh
 # Run on developers' machines with live sandbox tokens
