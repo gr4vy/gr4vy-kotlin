@@ -69,7 +69,7 @@ Add the following to your `build.gradle.kts` (Module: app):
 
 ```kotlin
 dependencies {
-    implementation("com.gr4vy:gr4vy-kotlin:1.3.0")
+    implementation("com.gr4vy:gr4vy-kotlin:2.0.0")
 }
 ```
 
@@ -77,7 +77,7 @@ Or in Groovy syntax (`build.gradle`):
 
 ```groovy
 dependencies {
-    implementation 'com.gr4vy:gr4vy-kotlin:1.3.0'
+    implementation 'com.gr4vy:gr4vy-kotlin:2.0.0'
 }
 ```
 
@@ -89,7 +89,7 @@ Add the following to your `pom.xml`:
 <dependency>
     <groupId>com.gr4vy</groupId>
     <artifactId>gr4vy-kotlin</artifactId>
-    <version>1.3.0</version>
+    <version>2.0.0</version>
 </dependency>
 ```
 
@@ -719,6 +719,10 @@ By default, an API error will throw a `Gr4vyError` exception. The SDK provides e
 | `ThreeDSError`           | 3D Secure authentication error |
 | `UiContextError`         | Activity context required for 3DS UI |
 | `TokenizeInProgress`     | A 3DS `tokenize` is already running for this checkout session |
+
+### Upgrading to 2.0.0
+
+2.0.0 adds `Gr4vyError.TokenizeInProgress`. If your app has an exhaustive `when` over `Gr4vyError` without an `else`, add a branch for it, or the app won't compile. The error means a 3DS `tokenize` is already running for this checkout session; the call already running still returns its result, so you can ignore this one.
 
 ### Example
 
