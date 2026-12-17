@@ -5,12 +5,14 @@ import com.gr4vy.sdk.Gr4vyServer
 import com.gr4vy.sdk.models.Gr4vyPaymentMethod
 import com.gr4vy.sdk.models.Gr4vySetup
 import com.gr4vy.sdk.requests.Gr4vyCheckoutSessionRequest
+import com.gr4vy.sdk.utils.Gr4vyLogger
 import kotlinx.coroutines.test.runTest
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -33,6 +35,12 @@ class Gr4vyHttpClientDebugLogTest {
     @Before
     fun clearLogs() {
         ShadowLog.clear()
+        Gr4vyLogger.enabled = true
+    }
+
+    @After
+    fun disableLogging() {
+        Gr4vyLogger.enabled = false
     }
 
     /** A debug-mode client whose every request gets [code] and [body]. */

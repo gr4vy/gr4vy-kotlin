@@ -6,6 +6,10 @@ import com.gr4vy.sdk.Gr4vyError
 object Gr4vyLogger {
     
     private const val TAG = "Gr4vySDK"
+
+    /** Set from `debugMode` when the SDK is initialized. Nothing is logged while it's false. */
+    @Volatile
+    internal var enabled = false
     
     private val SENSITIVE_PATTERNS = listOf(
         // Authentication tokens and keys (more flexible patterns)
@@ -55,6 +59,7 @@ object Gr4vyLogger {
     )
     
     fun debug(message: String) {
+        if (!enabled) return
         Log.d(TAG, sanitizeMessage(message))
     }
     
@@ -63,18 +68,22 @@ object Gr4vyLogger {
     }
     
     fun network(message: String) {
+        if (!enabled) return
         Log.i(TAG, "[NETWORK] ${sanitizeMessage(message)}")
     }
     
     fun error(message: String) {
+        if (!enabled) return
         Log.e(TAG, "[ERROR] ${sanitizeMessage(message)}")
     }
     
     fun info(message: String) {
+        if (!enabled) return
         Log.i(TAG, sanitizeMessage(message))
     }
     
     fun warn(message: String) {
+        if (!enabled) return
         Log.w(TAG, sanitizeMessage(message))
     }
     
