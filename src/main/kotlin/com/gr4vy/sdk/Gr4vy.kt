@@ -233,9 +233,9 @@ class Gr4vy @Throws(Gr4vyError::class) constructor(
         paymentMethods = Gr4vyPaymentMethodsService(setupConfig, debugMode, clientFactory)
         checkoutSession = Gr4vyCheckoutSessionService(setupConfig, debugMode, clientFactory)
         threeDS = Gr4vy3DSService(setupConfig, debugMode, clientFactory)
-        Gr4vyLogger.enabled = debugMode
         
         if (debugMode) {
+            Gr4vyLogger.enabled = true
             Gr4vyLogger.info("Gr4vy SDK initialized with gr4vyId: $gr4vyId, server: ${server.value}")
         }
     }

@@ -7,7 +7,7 @@ object Gr4vyLogger {
     
     private const val TAG = "Gr4vySDK"
 
-    /** Set from `debugMode` when the SDK is initialized. Nothing is logged while it's false. */
+    /** Turned on when a `Gr4vy` instance is created with `debugMode`, and never turned off. Nothing is logged while it's false. */
     @Volatile
     internal var enabled = false
     

@@ -37,6 +37,7 @@ class Gr4vyErrorBodyLoggingTest {
     @Before
     fun clearLogs() {
         ShadowLog.clear()
+        Gr4vyLogger.enabled = false
     }
 
     @After
@@ -100,5 +101,16 @@ class Gr4vyErrorBodyLoggingTest {
         assertFalse(result.authentication!!.attempted)
         val log = ShadowLog.getLogsForTag("Gr4vySDK").joinToString("\n") { it.msg }
         assertEquals("", log)
+    }
+
+    @Test
+    fun `a later instance with debug mode off doesn't turn logging off`() {
+        Gr4vy(gr4vyId = "acme", token = "t", server = Gr4vyServer.SANDBOX, debugMode = true)
+        Gr4vy(gr4vyId = "acme", token = "t", server = Gr4vyServer.SANDBOX, debugMode = false)
+
+        Gr4vyLogger.info("still logging")
+
+        val log = ShadowLog.getLogsForTag("Gr4vySDK").joinToString("\n") { it.msg }
+        assertTrue(log, log.contains("still logging"))
     }
 }
