@@ -8,7 +8,7 @@ Merchants install this SDK from Maven Central as `com.gr4vy:gr4vy-kotlin`. A rel
 ./update_version.sh 1.3.1
 ```
 
-This updates `VERSION`, `Version.kt`, the version tests and the README examples. It also starts a `## <version>` section in [CHANGELOG.md](CHANGELOG.md): write what changed there, as list items for a merchant's developer under `Breaking changes`, `Added`, `Changed` or `Fixed`. The release stops before approval if that section has no entries. Commit it in any PR, a feature PR or a small one of its own, and merge it. Merging starts a release that waits for approval; nothing ships until someone approves it. If the release changes SDK code, run [QA](docs/QA.md) first and write it up in `docs/qa-runs/`. A release that only changes CI, docs or the version number needs none.
+This updates `VERSION`, `Version.kt`, the version tests and the README examples. It also starts a `## <version>` section in [CHANGELOG.md](CHANGELOG.md): write what changed there, as list items for a merchant's developer under `Breaking changes`, `Added`, `Changed` or `Fixed`. CI fails the PR if that section has no entries, and the release stops before approval without them. Commit it in any PR, a feature PR or a small one of its own, and merge it. Merging starts a release that waits for approval; nothing ships until someone approves it. If the release changes SDK code, run [QA](docs/QA.md) first and write it up in `docs/qa-runs/`. A release that only changes CI, docs or the version number needs none.
 
 Use semantic versioning: `1.3.1` for a fix, `1.4.0` for a feature, `2.0.0` for a breaking change, and `1.4.0-beta.1` for a pre-release.
 
