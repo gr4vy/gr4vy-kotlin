@@ -8,6 +8,8 @@
 package com.gr4vy.sdk.utils
 
 import com.gr4vy.sdk.Gr4vyError
+import org.junit.After
+import org.junit.Before
 import org.junit.Test
 import org.junit.Assert.*
 import org.junit.runner.RunWith
@@ -18,6 +20,30 @@ import org.robolectric.shadows.ShadowLog
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, sdk = [26])
 class Gr4vyLoggerTest {
+
+    @Before
+    fun enableLogging() {
+        Gr4vyLogger.enabled = true
+    }
+
+    @After
+    fun disableLogging() {
+        Gr4vyLogger.enabled = false
+    }
+
+    @Test
+    fun `logs nothing while disabled`() {
+        ShadowLog.clear()
+        Gr4vyLogger.enabled = false
+
+        Gr4vyLogger.debug("debug")
+        Gr4vyLogger.info("info")
+        Gr4vyLogger.network("network")
+        Gr4vyLogger.warn("warn")
+        Gr4vyLogger.error("error")
+
+        assertTrue(ShadowLog.getLogsForTag("Gr4vySDK").isEmpty())
+    }
 
     @Test
     fun `test bearer token redaction in debug logs`() {

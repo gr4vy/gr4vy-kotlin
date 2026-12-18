@@ -13,6 +13,7 @@ import com.gr4vy.sdk.models.Gr4vyThreeDSUiCustomizationMap
 import com.gr4vy.sdk.models.Gr4vyTokenizeResult
 import com.gr4vy.sdk.requests.Gr4vyCheckoutSessionRequest
 import com.gr4vy.sdk.services.Gr4vy3DSService
+import com.gr4vy.sdk.utils.Gr4vyLogger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -27,6 +28,7 @@ import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import okio.Buffer
 import org.junit.Assert.*
+import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -61,6 +63,11 @@ class Gr4vyPreferredSchemeTest {
         ShadowLog.clear()
     }
 
+    @After
+    fun disableLogging() {
+        Gr4vyLogger.enabled = false
+    }
+
     private fun response(request: Request, code: Int, message: String, body: String = "") =
         Response.Builder()
             .request(request)
@@ -90,6 +97,7 @@ class Gr4vyPreferredSchemeTest {
         gr4vyId = "acme",
         token = "t",
         server = Gr4vyServer.SANDBOX,
+        debugMode = true,
         httpClient = client
     )
 
@@ -479,6 +487,7 @@ class Gr4vyPreferredSchemeTest {
             gr4vyId = "acme",
             token = "t",
             server = Gr4vyServer.SANDBOX,
+            debugMode = true,
             httpClientFactory = factory
         ).tokenize(
             checkoutSessionId = "session_123",

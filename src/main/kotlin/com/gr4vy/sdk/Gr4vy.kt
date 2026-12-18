@@ -235,6 +235,7 @@ class Gr4vy @Throws(Gr4vyError::class) constructor(
         threeDS = Gr4vy3DSService(setupConfig, debugMode, clientFactory)
         
         if (debugMode) {
+            Gr4vyLogger.enabled = true
             Gr4vyLogger.info("Gr4vy SDK initialized with gr4vyId: $gr4vyId, server: ${server.value}")
         }
     }

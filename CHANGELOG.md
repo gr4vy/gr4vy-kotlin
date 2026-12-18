@@ -4,6 +4,12 @@ What changed in each release of the Gr4vy Native SDK for Kotlin. The Release wor
 
 Each section uses some of these headings, in this order: `Breaking changes`, `Added`, `Changed`, `Fixed`. Every entry is a list item, written for a merchant's developer. Links may only go to `github.com/gr4vy` or `docs.gr4vy.com`.
 
+## 2.0.2 - 2026-12-18
+
+### Fixed
+
+- With `debugMode` off, the SDK no longer writes to logcat. Before, it logged each request's method and URL, the 3DS steps, and its errors and warnings even with debug mode off. Debug mode on any `Gr4vy` instance turns logging on for every instance in the app. See [Debug Mode](https://github.com/gr4vy/gr4vy-kotlin#debug-mode).
+
 ## 2.0.1 - 2026-12-09
 
 ### Fixed

@@ -16,5 +16,5 @@ On 2025-10-10 we considered throwing a new `Gr4vyError` when the transaction sta
 
 - A merchant who only catches exceptions will treat a failed, cancelled or timed-out challenge as success. They must check `transactionStatus`.
 - Errors are kept for failures that leave no 3DS outcome. These are `HttpError` or `NetworkError` from the card upload, `ThreeDSError` when the 3DS SDK fails on the device (start-up, protocol or runtime error events, a challenge that won't start), and `UiContextError` when there is no usable Activity. A `ThreeDSError` arrives after the card upload, so the card data is on the session even though the call threw. Netcetera says integrators should handle every challenge event (2025-11-21).
-- `attempted: false` covers several causes: no 3DS configuration (a 204 from the versioning call), the card not enrolled, and a failed versioning call. The SDK logs the cause but doesn't return it.
+- `attempted: false` covers several causes: no 3DS configuration (a 204 from the versioning call), the card not enrolled, and a failed versioning call. With debug mode on, the SDK logs the cause. It doesn't return it.
 - The `authentication` object always has the same fields, with nulls for missing values (2025-10-28). It is null only when the merchant didn't ask for 3DS.

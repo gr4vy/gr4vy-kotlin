@@ -69,7 +69,7 @@ Add the following to your `build.gradle.kts` (Module: app):
 
 ```kotlin
 dependencies {
-    implementation("com.gr4vy:gr4vy-kotlin:2.0.1")
+    implementation("com.gr4vy:gr4vy-kotlin:2.0.2")
 }
 ```
 
@@ -77,7 +77,7 @@ Or in Groovy syntax (`build.gradle`):
 
 ```groovy
 dependencies {
-    implementation 'com.gr4vy:gr4vy-kotlin:2.0.1'
+    implementation 'com.gr4vy:gr4vy-kotlin:2.0.2'
 }
 ```
 
@@ -89,7 +89,7 @@ Add the following to your `pom.xml`:
 <dependency>
     <groupId>com.gr4vy</groupId>
     <artifactId>gr4vy-kotlin</artifactId>
-    <version>2.0.1</version>
+    <version>2.0.2</version>
 </dependency>
 ```
 
@@ -813,7 +813,7 @@ val gr4vy = Gr4vy(
 
 ### Debug Mode
 
-You can set up the SDK to log more about each request. To turn it on, enable `debugMode` when initializing the SDK:
+You can set up the SDK to log each request it makes. To turn it on, enable `debugMode` when initializing the SDK:
 
 ```kotlin
 val gr4vy = Gr4vy(
@@ -825,7 +825,7 @@ val gr4vy = Gr4vy(
 )
 ```
 
-The SDK logs to logcat under the tag `Gr4vySDK`. Each request's method and URL, and the 3DS steps, are logged whether or not debug mode is on. Debug mode adds each response's status and, for an error, a short summary of Gr4vy's error response (code, message, and which field it's about). The SDK doesn't log request or response bodies or headers. If an error response isn't JSON, such as a proxy's HTML page, its body becomes the returned error's message, but it isn't logged.
+With debug mode on, the SDK logs to logcat under the tag `Gr4vySDK`: each request's method and URL, the 3DS steps, each response's status and, for an error, a short summary of Gr4vy's error response (code, message, and which field it's about). The SDK doesn't log request or response bodies or headers. If an error response isn't JSON, such as a proxy's HTML page, its body becomes the returned error's message, but it isn't logged.
 
 Example output:
 ```

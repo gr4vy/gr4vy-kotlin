@@ -20,6 +20,7 @@ Merchants turn debug mode on in their own apps, and its output ends up in logcat
 - You can't see a response's fields in the log. Read them from the result the SDK returns, or add your own interceptor to the `OkHttpClient` you give the SDK ([ADR 0006](0006-merchant-supplied-okhttpclient.md)).
 - The masking patterns in `Gr4vyLogger` stay as a backstop for the lines that are still logged. They aren't what keeps card data out.
 - URLs are still logged, including query values such as `preferredScheme`.
-- The request line and `Gr4vy3DSService`'s progress lines are logged even when debug mode is off. That's unchanged here.
+- With debug mode off, nothing is logged.
+- The logger is shared by every `Gr4vy` instance. Debug mode on any instance turns it on for all of them, and a later instance with debug mode off doesn't turn it off. This matches gr4vy-swift.
 - An error body that isn't JSON, such as a proxy's HTML page, still becomes the error's message, so merchants can read it. Log lines about a failed request give its status, never that message.
 - A new log line that prints a payload needs the same care. `Gr4vyHttpClient.kt` and `Gr4vyLogger.kt` are on the merge gate's protected list ([ADR 0010](0010-merge-gate-leaves-trust-boundaries-to-a-person.md)), so a person reviews it.
