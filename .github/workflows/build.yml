@@ -94,17 +94,50 @@ jobs:
       - name: Run Android Lint
         run: ./gradlew lint 
 
+  changelog:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      # The Release workflow stops without this section, so a bump without it
+      # would merge a version that can't be released.
+      - name: Check a version bump has changelog entries
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          VERSION=$(tr -d '[:space:]' < VERSION)
+          BEFORE=$(git show "$BASE:VERSION" 2>/dev/null | tr -d '[:space:]' || true)
+          if [ "$VERSION" = "$BEFORE" ]; then
+            echo "The version is still $VERSION; nothing to check."
+            exit 0
+          fi
+          scripts/changelog-section.sh "$VERSION" > /dev/null
+          echo "CHANGELOG.md has entries for $VERSION."
+
   ci-complete:
-    needs: [changes, build]
+    needs: [changes, build, changelog]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - name: Verify all jobs passed
         env:
+          CHANGELOG: ${{ needs.changelog.result }}
           CHANGES: ${{ needs.changes.result }}
           CODE: ${{ needs.changes.outputs.code }}
           BUILD: ${{ needs.build.result }}
         run: |
+          if [ "$CHANGELOG" != "success" ] && [ "$CHANGELOG" != "skipped" ]; then
+            echo "changelog: $CHANGELOG"
+            exit 1
+          fi
           if [ "$CHANGES" = "success" ] && [ "$CODE" = "false" ] && [ "$BUILD" = "skipped" ]; then
             echo "Only docs changed; build skipped."
             exit 0
