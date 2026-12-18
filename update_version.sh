@@ -55,7 +55,7 @@ if [ -f "README.md" ]; then
 fi
 
 # Start the changelog section, unless it's there already
-if ! grep -q "^## $NEW_VERSION\( \|$\)" CHANGELOG.md; then
+if ! awk -v v="$NEW_VERSION" '$1 == "##" && $2 == v { found = 1 } END { exit !found }' CHANGELOG.md; then
     awk -v h="## $NEW_VERSION - $(date +%Y-%m-%d)" '!done && /^## / { print h "\n"; done = 1 } { print }' CHANGELOG.md > CHANGELOG.md.tmp
     mv CHANGELOG.md.tmp CHANGELOG.md
 fi
