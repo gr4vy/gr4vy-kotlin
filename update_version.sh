@@ -54,6 +54,12 @@ if [ -f "README.md" ]; then
     sed -i '' "s/Version [0-9]\+\.[0-9]\+\.[0-9]\+[^[:space:]]*/Version $NEW_VERSION/" README.md
 fi
 
+# Start the changelog section, unless it's there already
+if ! grep -q "^## $NEW_VERSION\( \|$\)" CHANGELOG.md; then
+    awk -v h="## $NEW_VERSION - $(date +%Y-%m-%d)" '!done && /^## / { print h "\n"; done = 1 } { print }' CHANGELOG.md > CHANGELOG.md.tmp
+    mv CHANGELOG.md.tmp CHANGELOG.md
+fi
+
 echo "Version updated to $NEW_VERSION successfully!"
 echo ""
 echo "Updated files:"
@@ -77,5 +83,6 @@ echo "- src/main/kotlin/com/gr4vy/sdk/Gr4vySDK.kt"
 echo "- build.gradle.kts"
 echo ""
 echo "Next steps:"
-echo "1. Commit the bump in a PR and merge it"
-echo "2. Once CI passes on main, approve the Release run it starts (see RELEASE.md)" 
+echo "1. Write the $NEW_VERSION entries in CHANGELOG.md; the release stops without them"
+echo "2. Commit the bump in a PR and merge it"
+echo "3. Once CI passes on main, approve the Release run it starts (see RELEASE.md)" 

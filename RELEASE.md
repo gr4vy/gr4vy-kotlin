@@ -8,7 +8,7 @@ Merchants install this SDK from Maven Central as `com.gr4vy:gr4vy-kotlin`. A rel
 ./update_version.sh 1.3.1
 ```
 
-This updates `VERSION`, `Version.kt`, the version tests and the README examples. Commit it in any PR, a feature PR or a small one of its own, and merge it. Merging starts a release that waits for approval; nothing ships until someone approves it. If the release changes SDK code, run [QA](docs/QA.md) first and write it up in `docs/qa-runs/`. A release that only changes CI, docs or the version number needs none.
+This updates `VERSION`, `Version.kt`, the version tests and the README examples. It also starts a `## <version>` section in [CHANGELOG.md](CHANGELOG.md): write what changed there, as list items for a merchant's developer under `Breaking changes`, `Added`, `Changed` or `Fixed`. The release stops before approval if that section has no entries. Commit it in any PR, a feature PR or a small one of its own, and merge it. Merging starts a release that waits for approval; nothing ships until someone approves it. If the release changes SDK code, run [QA](docs/QA.md) first and write it up in `docs/qa-runs/`. A release that only changes CI, docs or the version number needs none.
 
 Use semantic versioning: `1.3.1` for a fix, `1.4.0` for a feature, `2.0.0` for a breaking change, and `1.4.0-beta.1` for a pre-release.
 
@@ -19,6 +19,7 @@ When CI passes on `main`, the Release workflow starts for that exact commit. If 
 - `VERSION` is a semantic version and `Version.kt` matches it
 - that version isn't tagged yet (or is tagged on this exact commit, when re-running)
 - `ci-complete` passed on this commit
+- `CHANGELOG.md` has entries for that version, which the run's summary shows
 
 It then lists every PR since the last release, with its author and who approved it, and any change to paths a person must always review. Read that list in the run's summary.
 
@@ -28,7 +29,7 @@ You can also start it by hand on `main` (**Actions → Release → Run workflow*
 
 A Slack notice says the version is waiting for release approval, with a link to the run. The `release` job waits in the `release` environment until a release approver approves it. As in Gr4vy's server SDKs, the approvers are a short list in the environment's settings, and they may approve a run their own merge started; anyone else's release waits for one of them. Approve only if you've read the list and everything in it should ship.
 
-Once approved, the job builds the AAR, publishes to Maven Central (skipped if that version is already there), then gets a short-lived token from Octo STS, tags the commit and publishes the GitHub release with the AAR and generated notes. Releases are immutable: the tag can't be moved or deleted afterwards. Slack says when it's released, or that it failed or was rejected.
+Once approved, the job builds the AAR, publishes to Maven Central (skipped if that version is already there), then gets a short-lived token from Octo STS, tags the commit and publishes the GitHub release with the AAR, the version's `CHANGELOG.md` section as its notes, and the merged PRs folded below. Releases are immutable: the tag can't be moved or deleted afterwards. Slack says when it's released, or that it failed or was rejected.
 
 ## If something goes wrong
 
